@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Mundial 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#0d1b3e;min-height:100vh;font-family:-apple-system,system-ui,sans-serif;color:#e8eaf0;padding:12px}
+.header{text-align:center;padding:16px 0 12px;margin-bottom:14px}
+.header-sup{font-size:10px;letter-spacing:4px;color:#7b9cdf;margin-bottom:6px;text-transform:uppercase}
+.header-title{font-size:26px;font-weight:800;color:#fff;letter-spacing:2px}
+.header-title span{color:#60a5fa}
+.header-dates{font-size:11px;color:#7b9cdf;margin-top:5px}
+.badges{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.badge{font-size:10px;padding:3px 10px;border-radius:20px;background:rgba(96,165,250,0.15);border:1px solid rgba(96,165,250,0.3);color:#93c5fd}
+.group-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.gbtn{padding:12px 4px;border-radius:8px;border:2px solid transparent;cursor:pointer;font-weight:700;font-size:15px;background:rgba(255,255,255,0.08);color:#8ba3cc;-webkit-appearance:none}
+.gbtn.active{color:#fff}
+.glabel{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.gbar{width:4px;height:30px;border-radius:2px;flex-shrink:0}
+.glabel-title{font-size:10px;color:#7b9cdf;text-transform:uppercase;letter-spacing:2px}
+.glabel-teams{font-size:12px;color:#e8eaf0;margin-top:2px}
+.tabs{display:flex;margin-bottom:14px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.15)}
+.tbtn{flex:1;padding:12px;background:rgba(255,255,255,0.05);color:#7b9cdf;font-size:14px;font-weight:600;border:none;cursor:pointer;-webkit-appearance:none}
+.tbtn.active{background:rgba(96,165,250,0.2);color:#fff}
+.panel{}
+.panel.hidden{display:none}
+.sec-title{font-size:10px;letter-spacing:2px;color:#7b9cdf;text-transform:uppercase;margin-bottom:10px}
+.mlist{display:flex;flex-direction:column;gap:8px}
+.mcard{border-radius:10px;padding:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05)}
+.mcard.done{background:rgba(74,222,128,0.07);border-color:rgba(74,222,128,0.25)}
+.mdate{font-size:11px;color:#7b9cdf;margin-bottom:9px}
+.mrow{display:flex;align-items:center;gap:8px}
+.tname{flex:1;font-size:13px;font-weight:500;color:#c8d0e8;min-width:0;word-break:break-word}
+.tname.w{color:#4ade80}
+.tname.l{color:#6b7a9a}
+.tname.r{text-align:right}
+.sbox{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.sinput{width:40px;height:40px;background:#1a2540;border-radius:8px;color:#fff;text-align:center;font-size:16px;font-weight:700;padding:0;outline:none;-webkit-appearance:none;-moz-appearance:textfield;border:1px solid rgba(255,255,255,0.15)}
+.sinput::-webkit-outer-spin-button,.sinput::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ssep{color:#3a4a6a;font-size:13px}
+.stable{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05)}
+.shdr{display:grid;grid-template-columns:1fr 28px 28px 28px 28px 32px;padding:9px 10px;background:rgba(0,0,0,0.35);font-size:10px;color:#7b9cdf;text-transform:uppercase;letter-spacing:1px;text-align:center}
+.shdr .tc{text-align:left}
+.srow{display:grid;grid-template-columns:1fr 28px 28px 28px 28px 32px;padding:9px 10px;border-top:1px solid rgba(255,255,255,0.07);align-items:center;text-align:center}
+.steam{display:flex;align-items:center;gap:7px;text-align:left;min-width:0}
+.sbar{width:3px;height:16px;border-radius:2px;flex-shrink:0;background:#1e2a40}
+.sname{font-size:12px;color:#8892aa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sname.q{color:#e8eaf0}
+.scell{font-size:12px;color:#6b7a9a}
+.spts{font-size:14px;font-weight:700}
+.sfooter{font-size:10px;color:#3a4a6a;margin-top:8px;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:2px;display:inline-block;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-sup">Copa del Mundo</div>
+  <div class="header-title">MUNDIAL <span>2026</span></div>
+  <div class="header-dates">México · Canadá · Estados Unidos | 11 jun – 19 jul</div>
+  <div class="badges">
+    <span class="badge">48 equipos</span>
+    <span class="badge">12 grupos</span>
+    <span class="badge">104 partidos</span>
+  </div>
+</div>
+
+<div class="group-grid" id="gSelector"></div>
+
+<div class="glabel">
+  <div class="gbar" id="gBar"></div>
+  <div>
+    <div class="glabel-title" id="gTitle">Grupo A</div>
+    <div class="glabel-teams" id="gTeams"></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tbtn active" id="tP" onclick="switchTab('p')">Partidos</button>
+  <button class="tbtn" id="tS" onclick="switchTab('s')">Posiciones</button>
+</div>
+
+<div class="panel" id="panelP">
+  <div class="sec-title">Partidos</div>
+  <div class="mlist" id="matchList"></div>
+</div>
+
+<div class="panel hidden" id="panelS">
+  <div class="sec-title">Posiciones</div>
+  <div class="stable" id="standTable"></div>
+  <div class="sfooter"><span class="dot" id="qDot"></span>Top 2 avanzan a 16avos</div>
+</div>
+
+<script>
+var GC = {A:'#C8102E',B:'#FF6B00',C:'#FFD700',D:'#00A86B',E:'#0057A8',F:'#7B2FBE',G:'#E91E8C',H:'#00B4D8',I:'#FF4444',J:'#FF9F1C',K:'#2EC4B6',L:'#4CC9F0'};
+
+var GRP = {
+  A:['México','Sudáfrica','Rep. de Corea','Dinamarca'],
+  B:['Canadá','Italia','Catar','Suiza'],
+  C:['Brasil','Marruecos','Haití','Escocia'],
+  D:['Estados Unidos','Paraguay','Australia','Turquía'],
+  E:['Alemania','Curazao','Costa de Marfil','Ecuador'],
+  F:['Países Bajos','Japón','Túnez','Suecia'],
+  G:['Bélgica','Egipto','Irán','Nueva Zelanda'],
+  H:['España','Cabo Verde','Arabia Saudí','Uruguay'],
+  I:['Francia','Senegal','Noruega','Irak'],
+  J:['Argentina','Austria','Argelia','Jordania'],
+  K:['Portugal','Colombia','Uzbekistán','RD Congo'],
+  L:['Inglaterra','Croacia','Panamá','Ghana']
+};
+
+var MATCHES = [
+  {id:1,d:'11/jun',g:'A',h:'México',a:'Sudáfrica'},
+  {id:2,d:'11/jun',g:'A',h:'Rep. de Corea',a:'Dinamarca'},
+  {id:3,d:'18/jun',g:'A',h:'Dinamarca',a:'Sudáfrica'},
+  {id:4,d:'18/jun',g:'A',h:'México',a:'Rep. de Corea'},
+  {id:5,d:'24/jun',g:'A',h:'Dinamarca',a:'México'},
+  {id:6,d:'24/jun',g:'A',h:'Sudáfrica',a:'Rep. de Corea'},
+  {id:7,d:'12/jun',g:'B',h:'Canadá',a:'Italia'},
+  {id:8,d:'13/jun',g:'B',h:'Catar',a:'Suiza'},
+  {id:9,d:'18/jun',g:'B',h:'Suiza',a:'Italia'},
+  {id:10,d:'18/jun',g:'B',h:'Canadá',a:'Catar'},
+  {id:11,d:'24/jun',g:'B',h:'Suiza',a:'Canadá'},
+  {id:12,d:'24/jun',g:'B',h:'Italia',a:'Catar'},
+  {id:13,d:'13/jun',g:'C',h:'Brasil',a:'Marruecos'},
+  {id:14,d:'13/jun',g:'C',h:'Haití',a:'Escocia'},
+  {id:15,d:'19/jun',g:'C',h:'Escocia',a:'Marruecos'},
+  {id:16,d:'19/jun',g:'C',h:'Brasil',a:'Haití'},
+  {id:17,d:'24/jun',g:'C',h:'Escocia',a:'Brasil'},
+  {id:18,d:'24/jun',g:'C',h:'Marruecos',a:'Haití'},
+  {id:19,d:'12/jun',g:'D',h:'Estados Unidos',a:'Paraguay'},
+  {id:20,d:'12/jun',g:'D',h:'Australia',a:'Turquía'},
+  {id:21,d:'19/jun',g:'D',h:'Australia',a:'Estados Unidos'},
+  {id:22,d:'19/jun',g:'D',h:'Paraguay',a:'Turquía'},
+  {id:23,d:'25/jun',g:'D',h:'Paraguay',a:'Australia'},
+  {id:24,d:'25/jun',g:'D',h:'Turquía',a:'Estados Unidos'},
+  {id:25,d:'13/jun',g:'E',h:'Alemania',a:'Curazao'},
+  {id:26,d:'13/jun',g:'E',h:'Costa de Marfil',a:'Ecuador'},
+  {id:27,d:'19/jun',g:'E',h:'Alemania',a:'Ecuador'},
+  {id:28,d:'19/jun',g:'E',h:'Curazao',a:'Costa de Marfil'},
+  {id:29,d:'25/jun',g:'E',h:'Curazao',a:'Alemania'},
+  {id:30,d:'25/jun',g:'E',h:'Ecuador',a:'Costa de Marfil'},
+  {id:31,d:'14/jun',g:'F',h:'Países Bajos',a:'Japón'},
+  {id:32,d:'14/jun',g:'F',h:'Túnez',a:'Suecia'},
+  {id:33,d:'19/jun',g:'F',h:'Países Bajos',a:'Suecia'},
+  {id:34,d:'20/jun',g:'F',h:'Japón',a:'Túnez'},
+  {id:35,d:'25/jun',g:'F',h:'Japón',a:'Países Bajos'},
+  {id:36,d:'25/jun',g:'F',h:'Suecia',a:'Túnez'},
+  {id:37,d:'14/jun',g:'G',h:'Bélgica',a:'Egipto'},
+  {id:38,d:'14/jun',g:'G',h:'Irán',a:'Nueva Zelanda'},
+  {id:39,d:'20/jun',g:'G',h:'Irán',a:'Bélgica'},
+  {id:40,d:'20/jun',g:'G',h:'Nueva Zelanda',a:'Egipto'},
+  {id:41,d:'25/jun',g:'G',h:'Nueva Zelanda',a:'Bélgica'},
+  {id:42,d:'25/jun',g:'G',h:'Egipto',a:'Irán'},
+  {id:43,d:'15/jun',g:'H',h:'España',a:'Cabo Verde'},
+  {id:44,d:'15/jun',g:'H',h:'Arabia Saudí',a:'Uruguay'},
+  {id:45,d:'20/jun',g:'H',h:'España',a:'Uruguay'},
+  {id:46,d:'20/jun',g:'H',h:'Cabo Verde',a:'Arabia Saudí'},
+  {id:47,d:'26/jun',g:'H',h:'Cabo Verde',a:'Arabia Saudí'},
+  {id:48,d:'26/jun',g:'H',h:'Uruguay',a:'España'},
+  {id:49,d:'15/jun',g:'I',h:'Francia',a:'Senegal'},
+  {id:50,d:'15/jun',g:'I',h:'Noruega',a:'Irak'},
+  {id:51,d:'20/jun',g:'I',h:'Francia',a:'Irak'},
+  {id:52,d:'20/jun',g:'I',h:'Senegal',a:'Noruega'},
+  {id:53,d:'26/jun',g:'I',h:'Senegal',a:'Irak'},
+  {id:54,d:'26/jun',g:'I',h:'Noruega',a:'Francia'},
+  {id:55,d:'16/jun',g:'J',h:'Argentina',a:'Argelia'},
+  {id:56,d:'16/jun',g:'J',h:'Austria',a:'Jordania'},
+  {id:57,d:'21/jun',g:'J',h:'Argentina',a:'Jordania'},
+  {id:58,d:'21/jun',g:'J',h:'Argelia',a:'Austria'},
+  {id:59,d:'26/jun',g:'J',h:'Argelia',a:'Austria'},
+  {id:60,d:'26/jun',g:'J',h:'Jordania',a:'Argentina'},
+  {id:61,d:'16/jun',g:'K',h:'Portugal',a:'RD Congo'},
+  {id:62,d:'16/jun',g:'K',h:'Colombia',a:'Uzbekistán'},
+  {id:63,d:'21/jun',g:'K',h:'Portugal',a:'Uzbekistán'},
+  {id:64,d:'21/jun',g:'K',h:'Colombia',a:'RD Congo'},
+  {id:65,d:'26/jun',g:'K',h:'Colombia',a:'Portugal'},
+  {id:66,d:'26/jun',g:'K',h:'Uzbekistán',a:'RD Congo'},
+  {id:67,d:'17/jun',g:'L',h:'Inglaterra',a:'Croacia'},
+  {id:68,d:'17/jun',g:'L',h:'Panamá',a:'Ghana'},
+  {id:69,d:'22/jun',g:'L',h:'Inglaterra',a:'Ghana'},
+  {id:70,d:'22/jun',g:'L',h:'Croacia',a:'Panamá'},
+  {id:71,d:'27/jun',g:'L',h:'Croacia',a:'Ghana'},
+  {id:72,d:'27/jun',g:'L',h:'Panamá',a:'Inglaterra'}
+];
+
+var RES = {};
+var SEL = 'A';
+var TAB = 'p';
+
+function getR(id) {
+  return RES[id] || {h:null, a:null};
+}
+
+function setGoal(id, side, val) {
+  if (!RES[id]) RES[id] = {h:null, a:null};
+  RES[id][side] = (val === '' || val === null) ? null : parseInt(val);
+  renderMatches();
+  renderStandings();
+}
+
+function getStandings(g) {
+  var teams = GRP[g];
+  var gm = [];
+  for (var i = 0; i < MATCHES.length; i++) {
+    if (MATCHES[i].g === g) gm.push(MATCHES[i]);
+  }
+  var rows = [];
+  for (var t = 0; t < teams.length; t++) {
+    var team = teams[t];
+    var pts=0,pj=0,gf=0,gc=0,ga=0,ge=0,gp=0;
+    for (var m = 0; m < gm.length; m++) {
+      var match = gm[m];
+      var r = getR(match.id);
+      if (r.h === null || r.a === null) continue;
+      if (match.h === team || match.a === team) {
+        pj++;
+        var mf = match.h === team ? r.h : r.a;
+        var mc = match.h === team ? r.a : r.h;
+        gf += mf; gc += mc;
+        if (mf > mc) { pts += 3; ga++; }
+        else if (mf === mc) { pts += 1; ge++; }
+        else gp++;
+      }
+    }
+    rows.push({team:team,pj:pj,ga:ga,ge:ge,gp:gp,gf:gf,gc:gc,dg:gf-gc,pts:pts});
+  }
+  rows.sort(function(a,b) { return (b.pts - a.pts) || (b.dg - a.dg); });
+  return rows;
+}
+
+function renderSelector() {
+  var html = '';
+  var keys = Object.keys(GRP);
+  for (var i = 0; i < keys.length; i++) {
+    var g = keys[i];
+    var c = GC[g];
+    var act = (g === SEL);
+    var style = act ? 'background:' + c + ';border-color:' + c + ';color:#fff' : '';
+    html += '<button class="gbtn' + (act ? ' active' : '') + '" style="' + style + '" onclick="selectGroup(\'' + g + '\')">' + g + '</button>';
+  }
+  document.getElementById('gSelector').innerHTML = html;
+}
+
+function renderLabel() {
+  var c = GC[SEL];
+  document.getElementById('gBar').style.background = c;
+  document.getElementById('gTitle').textContent = 'Grupo ' + SEL;
+  document.getElementById('gTeams').textContent = GRP[SEL].join(' · ');
+}
+
+function renderMatches() {
+  var c = GC[SEL];
+  var gm = [];
+  for (var i = 0; i < MATCHES.length; i++) {
+    if (MATCHES[i].g === SEL) gm.push(MATCHES[i]);
+  }
+  var html = '';
+  for (var i = 0; i < gm.length; i++) {
+    var m = gm[i];
+    var r = getR(m.id);
+    var done = (r.h !== null && r.a !== null);
+    var hw = done && r.h > r.a;
+    var aw = done && r.a > r.h;
+    html += '<div class="mcard' + (done ? ' done' : '') + '">';
+    html += '<div class="mdate">' + m.d + '</div>';
+    html += '<div class="mrow">';
+    html += '<div class="tname' + (hw ? ' w' : aw ? ' l' : '') + '">' + m.h + '</div>';
+    html += '<div class="sbox">';
+    html += '<input class="sinput" type="number" min="0" inputmode="numeric" pattern="[0-9]*" value="' + (r.h !== null ? r.h : '') + '" style="border-color:' + c + '66" oninput="setGoal(' + m.id + ',\'h\',this.value)">';
+    html += '<span class="ssep">–</span>';
+    html += '<input class="sinput" type="number" min="0" inputmode="numeric" pattern="[0-9]*" value="' + (r.a !== null ? r.a : '') + '" style="border-color:' + c + '66" oninput="setGoal(' + m.id + ',\'a\',this.value)">';
+    html += '</div>';
+    html += '<div class="tname r' + (aw ? ' w' : hw ? ' l' : '') + '">' + m.a + '</div>';
+    html += '</div></div>';
+  }
+  document.getElementById('matchList').innerHTML = html;
+}
+
+function renderStandings() {
+  var c = GC[SEL];
+  var rows = getStandings(SEL);
+  document.getElementById('qDot').style.background = c;
+  var html = '<div class="shdr"><div class="tc">Equipo</div><div>PJ</div><div>G</div><div>E</div><div>P</div><div style="color:' + c + '">Pts</div></div>';
+  for (var i = 0; i < rows.length; i++) {
+    var s = rows[i];
+    var q = (i < 2);
+    html += '<div class="srow" style="' + (q ? 'background:' + c + '18' : '') + '">';
+    html += '<div class="steam"><div class="sbar' + (q ? ' q' : '') + '" style="' + (q ? 'background:' + c : '') + '"></div>';
+    html += '<span class="sname' + (q ? ' q' : '') + '">' + s.team + '</span></div>';
+    html += '<div class="scell">' + s.pj + '</div>';
+    html += '<div class="scell">' + s.ga + '</div>';
+    html += '<div class="scell">' + s.ge + '</div>';
+    html += '<div class="scell">' + s.gp + '</div>';
+    html += '<div class="spts" style="color:' + c + '">' + s.pts + '</div>';
+    html += '</div>';
+  }
+  document.getElementById('standTable').innerHTML = html;
+}
+
+function switchTab(tab) {
+  TAB = tab;
+  document.getElementById('tP').className = 'tbtn' + (tab === 'p' ? ' active' : '');
+  document.getElementById('tS').className = 'tbtn' + (tab === 's' ? ' active' : '');
+  document.getElementById('panelP').className = 'panel' + (tab === 'p' ? '' : ' hidden');
+  document.getElementById('panelS').className = 'panel' + (tab === 's' ? '' : ' hidden');
+}
+
+function selectGroup(g) {
+  SEL = g;
+  renderSelector();
+  renderLabel();
+  renderMatches();
+  renderStandings();
+}
+
+renderSelector();
+renderLabel();
+renderMatches();
+renderStandings();
+</script>
+</body>
+</html>
